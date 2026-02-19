@@ -1,0 +1,295 @@
+{
+  "icao": "RJFU",
+  "iata": "NGS",
+  "name": "NAGASAKI",
+  "aircraft": "B737-800(DOM)",
+  "config": "STANDARD TAKEOFF",
+  "maxStructTOW": "149,900",
+  "oatConditions": [
+    {
+      "oat": "+30°C",
+      "qnh": "29.92",
+      "condition": "DRY",
+      "antiIce": "OFF",
+      "units": "LBS",
+      "flightNo": "JAL0606",
+      "ship": "JA308J",
+      "date": "18 FEB 2026",
+      "badge": {
+        "type": "normal",
+        "text": "NORMAL"
+      },
+      "remarks": [
+        {
+          "label": "MAX OBS ALT:",
+          "text": "100 (RWY 32) / 400 (RWY 14)"
+        },
+        {
+          "label": null,
+          "text": "All calculations based on OBS limits"
+        }
+      ],
+      "runways": [
+        {
+          "direction": "RWY 32",
+          "entries": [
+            {
+              "label": "INT T2",
+              "available": 8539,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "159,181",
+                      "lim": "OBS",
+                      "v1": 146,
+                      "vr": 147,
+                      "v2": 151,
+                      "n1": 93.8,
+                      "rqd": 8309
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "166,165",
+                      "lim": "OBS",
+                      "v1": 147,
+                      "vr": 149,
+                      "v2": 154,
+                      "n1": 96.1,
+                      "rqd": 8396
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "165,292",
+                      "lim": "OBS",
+                      "v1": 147,
+                      "vr": 149,
+                      "v2": 153,
+                      "n1": 96.1,
+                      "rqd": 8286
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "150,396",
+                      "lim": "OBS",
+                      "v1": 140,
+                      "vr": 142,
+                      "v2": 147,
+                      "n1": 93.8,
+                      "rqd": 8440
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "156,782",
+                      "lim": "OBS",
+                      "v1": 142,
+                      "vr": 145,
+                      "v2": 151,
+                      "n1": 96.1,
+                      "rqd": 8486
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "159,618",
+                      "lim": "OBS",
+                      "v1": 138,
+                      "vr": 140,
+                      "v2": 145,
+                      "n1": 96.1,
+                      "rqd": 8253
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "RWY 14",
+          "entries": [
+            {
+              "label": "INT T5",
+              "available": 8162,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "157,495",
+                      "lim": "OBS",
+                      "v1": 145,
+                      "vr": 146,
+                      "v2": 150,
+                      "n1": 93.8,
+                      "rqd": 8134
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "163,855",
+                      "lim": "F/L",
+                      "v1": 146,
+                      "vr": 148,
+                      "v2": 153,
+                      "n1": 96.1,
+                      "rqd": 8162
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "164,561",
+                      "lim": "OBS",
+                      "v1": 145,
+                      "vr": 147,
+                      "v2": 152,
+                      "n1": 96.1,
+                      "rqd": 8094
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "147,857",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 141,
+                      "v2": 146,
+                      "n1": 93.8,
+                      "rqd": 8162
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "153,718",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 143,
+                      "v2": 149,
+                      "n1": 96.1,
+                      "rqd": 8162
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "158,128",
+                      "lim": "OBS",
+                      "v1": 137,
+                      "vr": 139,
+                      "v2": 145,
+                      "n1": 96.1,
+                      "rqd": 8092
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oat": "+20°C",
+      "qnh": "29.92",
+      "condition": "DRY",
+      "antiIce": "OFF",
+      "units": "LBS",
+      "flightNo": "JAL0606",
+      "ship": "JA308J",
+      "date": "18 FEB 2026",
+      "badge": {
+        "type": "normal",
+        "text": "NORMAL"
+      },
+      "remarks": [
+        {
+          "label": "MAX OBS ALT:",
+          "text": "400 (RWY 14)"
+        },
+        {
+          "label": null,
+          "text": "All calculations based on OBS/F/L limits"
+        }
+      ],
+      "runways": [
+        {
+          "direction": "RWY 14",
+          "entries": [
+            {
+              "label": "INT T5",
+              "available": 8162,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": []
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "150,242",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 142,
+                      "v2": 147,
+                      "n1": 92.3,
+                      "rqd": 8162
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "156,214",
+                      "lim": "F/L",
+                      "v1": 142,
+                      "vr": 144,
+                      "v2": 150,
+                      "n1": 94.6,
+                      "rqd": 8162
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "160,438",
+                      "lim": "OBS",
+                      "v1": 138,
+                      "vr": 140,
+                      "v2": 146,
+                      "n1": 94.6,
+                      "rqd": 8057
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

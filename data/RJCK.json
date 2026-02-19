@@ -1,0 +1,1030 @@
+{
+  "icao": "RJCK",
+  "iata": "KUH",
+  "name": "KUSHIRO",
+  "aircraft": "B737-800(DOM)",
+  "config": "7B24K",
+  "maxStructTOW": "149,900",
+  "oatConditions": [
+    {
+      "oat": "+30°C",
+      "qnh": "29.92",
+      "condition": "DRY",
+      "antiIce": "OFF",
+      "units": "LBS",
+      "flightNo": "JAL0542",
+      "ship": "JA322J",
+      "date": "19 FEB 2026",
+      "badge": {
+        "type": "normal",
+        "text": "NORMAL"
+      },
+      "remarks": [
+        {
+          "label": "MAX OBS ALT:",
+          "text": "0"
+        }
+      ],
+      "runways": [
+        {
+          "direction": "RWY 17",
+          "entries": [
+            {
+              "label": "FULL LENGTH",
+              "available": 8200,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "157,938",
+                      "lim": "F/L",
+                      "v1": 145,
+                      "vr": 146,
+                      "v2": 150,
+                      "n1": 93.8,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "163,882",
+                      "lim": "F/L",
+                      "v1": 146,
+                      "vr": 148,
+                      "v2": 153,
+                      "n1": 96.1,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "163,743",
+                      "lim": "F/L",
+                      "v1": 146,
+                      "vr": 149,
+                      "v2": 153,
+                      "n1": 96.1,
+                      "rqd": 8200
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "147,982",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 141,
+                      "v2": 146,
+                      "n1": 93.8,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "153,684",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 143,
+                      "v2": 149,
+                      "n1": 96.1,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "159,010",
+                      "lim": "F/L",
+                      "v1": 137,
+                      "vr": 140,
+                      "v2": 145,
+                      "n1": 96.1,
+                      "rqd": 8200
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "INT T2",
+              "available": 6759,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "143,866",
+                      "lim": "F/L",
+                      "v1": 137,
+                      "vr": 139,
+                      "v2": 145,
+                      "n1": 93.8,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "149,244",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 141,
+                      "v2": 148,
+                      "n1": 96.1,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "155,163",
+                      "lim": "F/L",
+                      "v1": 136,
+                      "vr": 138,
+                      "v2": 144,
+                      "n1": 96.1,
+                      "rqd": 6759
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "134,083",
+                      "lim": "F/L",
+                      "v1": 131,
+                      "vr": 134,
+                      "v2": 140,
+                      "n1": 93.8,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "138,376",
+                      "lim": "F/L",
+                      "v1": 132,
+                      "vr": 135,
+                      "v2": 143,
+                      "n1": 96.1,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "143,130",
+                      "lim": "F/L",
+                      "v1": 129,
+                      "vr": 132,
+                      "v2": 139,
+                      "n1": 96.1,
+                      "rqd": 6759
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "RWY 35",
+          "entries": [
+            {
+              "label": "INT T6",
+              "available": 7546,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "149,108",
+                      "lim": "F/L",
+                      "v1": 141,
+                      "vr": 142,
+                      "v2": 147,
+                      "n1": 93.8,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "154,787",
+                      "lim": "F/L",
+                      "v1": 142,
+                      "vr": 144,
+                      "v2": 150,
+                      "n1": 96.1,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "159,746",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 141,
+                      "v2": 146,
+                      "n1": 96.1,
+                      "rqd": 7546
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "139,729",
+                      "lim": "F/L",
+                      "v1": 135,
+                      "vr": 137,
+                      "v2": 143,
+                      "n1": 93.8,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "144,971",
+                      "lim": "F/L",
+                      "v1": 136,
+                      "vr": 139,
+                      "v2": 146,
+                      "n1": 96.1,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "149,394",
+                      "lim": "F/L",
+                      "v1": 133,
+                      "vr": 135,
+                      "v2": 142,
+                      "n1": 96.1,
+                      "rqd": 7546
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "INT T5",
+              "available": 6234,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "136,151",
+                      "lim": "F/L",
+                      "v1": 134,
+                      "vr": 135,
+                      "v2": 141,
+                      "n1": 93.8,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "141,134",
+                      "lim": "F/L",
+                      "v1": 135,
+                      "vr": 137,
+                      "v2": 144,
+                      "n1": 96.1,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "146,147",
+                      "lim": "F/L",
+                      "v1": 132,
+                      "vr": 134,
+                      "v2": 140,
+                      "n1": 96.1,
+                      "rqd": 6234
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "126,489",
+                      "lim": "F/L",
+                      "v1": 127,
+                      "vr": 129,
+                      "v2": 137,
+                      "n1": 93.8,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "130,579",
+                      "lim": "F/L",
+                      "v1": 128,
+                      "vr": 131,
+                      "v2": 139,
+                      "n1": 96.1,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "134,970",
+                      "lim": "F/L",
+                      "v1": 125,
+                      "vr": 128,
+                      "v2": 136,
+                      "n1": 96.1,
+                      "rqd": 6234
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oat": "+20°C",
+      "qnh": "29.92",
+      "condition": "DRY",
+      "antiIce": "OFF",
+      "units": "LBS",
+      "flightNo": "JAL0542",
+      "ship": "JA322J",
+      "date": "19 FEB 2026",
+      "badge": {
+        "type": "normal",
+        "text": "NORMAL"
+      },
+      "remarks": [
+        {
+          "label": "MAX OBS ALT:",
+          "text": "0"
+        }
+      ],
+      "runways": [
+        {
+          "direction": "RWY 17",
+          "entries": [
+            {
+              "label": "FULL LENGTH",
+              "available": 8200,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "160,618",
+                      "lim": "F/L",
+                      "v1": 146,
+                      "vr": 148,
+                      "v2": 152,
+                      "n1": 92.5,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "167,190",
+                      "lim": "F/L",
+                      "v1": 147,
+                      "vr": 150,
+                      "v2": 155,
+                      "n1": 94.8,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "165,887",
+                      "lim": "F/L",
+                      "v1": 148,
+                      "vr": 150,
+                      "v2": 155,
+                      "n1": 94.8,
+                      "rqd": 8200
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "150,866",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 143,
+                      "v2": 148,
+                      "n1": 92.5,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "156,721",
+                      "lim": "F/L",
+                      "v1": 141,
+                      "vr": 145,
+                      "v2": 151,
+                      "n1": 94.8,
+                      "rqd": 8200
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "161,480",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 142,
+                      "v2": 147,
+                      "n1": 94.8,
+                      "rqd": 8200
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "INT T2",
+              "available": 6759,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "146,744",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 141,
+                      "v2": 146,
+                      "n1": 92.5,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "152,252",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 143,
+                      "v2": 149,
+                      "n1": 94.8,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "158,237",
+                      "lim": "F/L",
+                      "v1": 137,
+                      "vr": 139,
+                      "v2": 145,
+                      "n1": 94.8,
+                      "rqd": 6759
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "136,769",
+                      "lim": "F/L",
+                      "v1": 132,
+                      "vr": 135,
+                      "v2": 142,
+                      "n1": 92.5,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "141,176",
+                      "lim": "F/L",
+                      "v1": 133,
+                      "vr": 137,
+                      "v2": 144,
+                      "n1": 94.8,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "146,088",
+                      "lim": "F/L",
+                      "v1": 130,
+                      "vr": 133,
+                      "v2": 140,
+                      "n1": 94.8,
+                      "rqd": 6759
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "RWY 35",
+          "entries": [
+            {
+              "label": "INT T6",
+              "available": 7546,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "152,055",
+                      "lim": "F/L",
+                      "v1": 142,
+                      "vr": 143,
+                      "v2": 148,
+                      "n1": 92.5,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "157,868",
+                      "lim": "F/L",
+                      "v1": 144,
+                      "vr": 145,
+                      "v2": 151,
+                      "n1": 94.8,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "162,012",
+                      "lim": "F/L",
+                      "v1": 142,
+                      "vr": 143,
+                      "v2": 148,
+                      "n1": 94.8,
+                      "rqd": 7546
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "142,353",
+                      "lim": "F/L",
+                      "v1": 136,
+                      "vr": 138,
+                      "v2": 144,
+                      "n1": 92.5,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "147,857",
+                      "lim": "F/L",
+                      "v1": 138,
+                      "vr": 140,
+                      "v2": 147,
+                      "n1": 94.8,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "152,366",
+                      "lim": "F/L",
+                      "v1": 135,
+                      "vr": 137,
+                      "v2": 143,
+                      "n1": 94.8,
+                      "rqd": 7546
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "INT T5",
+              "available": 6234,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "138,761",
+                      "lim": "F/L",
+                      "v1": 135,
+                      "vr": 136,
+                      "v2": 143,
+                      "n1": 92.5,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "143,870",
+                      "lim": "F/L",
+                      "v1": 137,
+                      "vr": 138,
+                      "v2": 145,
+                      "n1": 94.8,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "149,115",
+                      "lim": "F/L",
+                      "v1": 134,
+                      "vr": 135,
+                      "v2": 141,
+                      "n1": 94.8,
+                      "rqd": 6234
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "129,001",
+                      "lim": "F/L",
+                      "v1": 128,
+                      "vr": 131,
+                      "v2": 138,
+                      "n1": 92.5,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "133,200",
+                      "lim": "F/L",
+                      "v1": 129,
+                      "vr": 132,
+                      "v2": 141,
+                      "n1": 94.8,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "137,659",
+                      "lim": "F/L",
+                      "v1": 127,
+                      "vr": 129,
+                      "v2": 137,
+                      "n1": 94.8,
+                      "rqd": 6234
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oat": "+10°C",
+      "qnh": "29.92",
+      "condition": "DRY",
+      "antiIce": "OFF",
+      "units": "LBS",
+      "flightNo": "JAL0542",
+      "ship": "JA322J",
+      "date": "19 FEB 2026",
+      "badge": {
+        "type": "normal",
+        "text": "NORMAL"
+      },
+      "remarks": [
+        {
+          "label": "MAX OBS ALT:",
+          "text": "0"
+        }
+      ],
+      "runways": [
+        {
+          "direction": "RWY 17",
+          "entries": [
+            {
+              "label": "INT T2",
+              "available": 6759,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "149,198",
+                      "lim": "F/L",
+                      "v1": 140,
+                      "vr": 142,
+                      "v2": 147,
+                      "n1": 91,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "154,823",
+                      "lim": "F/L",
+                      "v1": 141,
+                      "vr": 144,
+                      "v2": 150,
+                      "n1": 93.2,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "160,895",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 140,
+                      "v2": 146,
+                      "n1": 93.2,
+                      "rqd": 6759
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "139,144",
+                      "lim": "F/L",
+                      "v1": 134,
+                      "vr": 136,
+                      "v2": 143,
+                      "n1": 91,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "143,660",
+                      "lim": "F/L",
+                      "v1": 135,
+                      "vr": 138,
+                      "v2": 145,
+                      "n1": 93.2,
+                      "rqd": 6759
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "148,702",
+                      "lim": "F/L",
+                      "v1": 132,
+                      "vr": 135,
+                      "v2": 141,
+                      "n1": 93.2,
+                      "rqd": 6759
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "RWY 35",
+          "entries": [
+            {
+              "label": "INT T6",
+              "available": 7546,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "154,558",
+                      "lim": "F/L",
+                      "v1": 144,
+                      "vr": 145,
+                      "v2": 149,
+                      "n1": 91,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "160,483",
+                      "lim": "F/L",
+                      "v1": 145,
+                      "vr": 147,
+                      "v2": 152,
+                      "n1": 93.2,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "163,500",
+                      "lim": "F/L",
+                      "v1": 144,
+                      "vr": 144,
+                      "v2": 148,
+                      "n1": 93.2,
+                      "rqd": 7546
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "144,572",
+                      "lim": "F/L",
+                      "v1": 138,
+                      "vr": 139,
+                      "v2": 145,
+                      "n1": 91,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "150,234",
+                      "lim": "F/L",
+                      "v1": 139,
+                      "vr": 142,
+                      "v2": 148,
+                      "n1": 93.2,
+                      "rqd": 7546
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "155,188",
+                      "lim": "F/L",
+                      "v1": 136,
+                      "vr": 138,
+                      "v2": 144,
+                      "n1": 93.2,
+                      "rqd": 7546
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "INT T5",
+              "available": 6234,
+              "windGroups": [
+                {
+                  "wind": "CALM",
+                  "type": "calm",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "140,975",
+                      "lim": "F/L",
+                      "v1": 137,
+                      "vr": 137,
+                      "v2": 144,
+                      "n1": 91,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "146,263",
+                      "lim": "F/L",
+                      "v1": 138,
+                      "vr": 139,
+                      "v2": 146,
+                      "n1": 93.2,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "151,556",
+                      "lim": "F/L",
+                      "v1": 135,
+                      "vr": 136,
+                      "v2": 142,
+                      "n1": 93.2,
+                      "rqd": 6234
+                    }
+                  ]
+                },
+                {
+                  "wind": "TAILWIND 10 KT",
+                  "type": "tailwind",
+                  "rows": [
+                    {
+                      "conf": "STD",
+                      "thrust": "TO1-5",
+                      "mtow": "131,214",
+                      "lim": "F/L",
+                      "v1": 130,
+                      "vr": 132,
+                      "v2": 139,
+                      "n1": 91,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "ALT",
+                      "thrust": "TO-5",
+                      "mtow": "135,516",
+                      "lim": "F/L",
+                      "v1": 131,
+                      "vr": 133,
+                      "v2": 142,
+                      "n1": 93.2,
+                      "rqd": 6234
+                    },
+                    {
+                      "conf": "OPT",
+                      "thrust": "TO-15",
+                      "mtow": "140,811",
+                      "lim": "F/L",
+                      "v1": 128,
+                      "vr": 130,
+                      "v2": 138,
+                      "n1": 93.2,
+                      "rqd": 6234
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

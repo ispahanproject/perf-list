@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takeoff Performance System</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #151d2e;
+    --bg-card-alt: #1a2338;
+    --border: #1e2d4a;
+    --border-highlight: #2563eb;
+    --text-primary: #e2e8f0;
+    --text-secondary: #8899b4;
+    --text-dim: #4a5a78;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #22c55e;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #a78bfa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg-primary); color: var(--text-primary);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  .efb-container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+  /* ── Airport Selector ── */
+  .airport-selector {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    background: linear-gradient(135deg, #0c1220, #162033);
+    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+  }
+  .selector-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; white-space: nowrap;
+  }
+  .airport-select {
+    flex: 1; max-width: 360px; padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    color: var(--accent-cyan); background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 8px;
+    cursor: pointer; outline: none; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234a5a78' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 34px;
+  }
+  .airport-select:hover { border-color: var(--accent-cyan); }
+  .airport-select:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(6,182,212,0.15); }
+  .airport-select option { background: var(--bg-card); color: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
+  .airport-select optgroup { background: #0c1220; color: var(--accent-green); font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 4px 0; }
+  .airport-count {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim);
+    padding: 3px 8px; background: rgba(30,45,74,0.4); border-radius: 4px; white-space: nowrap;
+  }
+
+  /* ── Header ── */
+  .header-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .airline-logo {
+    width: 42px; height: 42px; background: linear-gradient(135deg, #dc2626, #991b1b);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: white;
+  }
+  .header-title { display: flex; flex-direction: column; }
+  .header-title h1 { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+  .header-title span { font-size: 11px; color: var(--text-secondary); letter-spacing: 0.5px; }
+  .header-right { display: flex; align-items: center; gap: 20px; }
+  .header-badge { padding: 4px 10px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; }
+  .badge-special { background: rgba(245,158,11,0.15); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-normal { background: rgba(34,197,94,0.12); color: var(--accent-green); border: 1px solid rgba(34,197,94,0.25); }
+  .header-time { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-secondary); text-align: right; line-height: 1.5; }
+
+  /* ── Info Strip ── */
+  .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .info-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .info-cell .label { font-size: 9px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; }
+  .info-cell .value { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; }
+  .info-cell .value.hl-cyan { color: var(--accent-cyan); }
+  .info-cell .value.hl-amber { color: var(--accent-amber); }
+  .info-cell .value.hl-green { color: var(--accent-green); }
+
+  /* ── Max Struct ── */
+  .max-struct {
+    display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+    background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15);
+    border-radius: 6px; margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  }
+  .max-struct .ms-label { color: var(--text-dim); font-weight: 500; }
+  .max-struct .ms-value { color: var(--accent-red); font-weight: 700; font-size: 13px; }
+
+  /* ── RWY Tabs (top) ── */
+  .rwy-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .rwy-tab {
+    padding: 12px 40px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;
+    color: var(--text-dim); background: var(--bg-secondary);
+    border: 1px solid var(--border); border-bottom: none;
+    border-radius: 8px 8px 0 0; cursor: pointer; transition: all 0.2s;
+    letter-spacing: 1px; position: relative;
+  }
+  .rwy-tab:hover { color: var(--text-secondary); background: var(--bg-card); }
+  .rwy-tab.active {
+    color: var(--accent-cyan); background: var(--bg-card);
+    border-color: var(--border-highlight); border-bottom-color: var(--bg-card);
+  }
+  .rwy-tab.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--bg-card);
+  }
+
+  /* ── Perf Panel (connects to RWY tabs) ── */
+  .perf-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border); border-top: 1px solid var(--border-highlight);
+    border-radius: 0 8px 12px 12px;
+    padding: 16px;
+  }
+
+  /* ── Panel Toolbar (INT + OAT inside panel) ── */
+  .panel-toolbar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 14px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-group { display: flex; align-items: center; gap: 8px; }
+  .toolbar-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px; white-space: nowrap;
+  }
+  .toolbar-pills { display: inline-flex; gap: 4px; }
+  .toolbar-pill {
+    padding: 5px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    color: var(--text-dim); background: rgba(30,45,74,0.3);
+    border: 1px solid var(--border); border-radius: 6px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .toolbar-pill:hover { color: var(--text-secondary); background: rgba(30,45,74,0.5); border-color: rgba(136,153,180,0.3); }
+  .toolbar-pill.active {
+    color: var(--accent-cyan); background: rgba(6,182,212,0.1);
+    border-color: rgba(6,182,212,0.35);
+  }
+  .toolbar-pill .avl-len {
+    font-size: 9px; color: var(--text-dim); margin-left: 5px; font-weight: 400;
+  }
+  .toolbar-pill.active .avl-len { color: rgba(6,182,212,0.5); }
+  .toolbar-divider { width: 1px; height: 24px; background: var(--border); }
+
+  /* ── Wind Compare Grid (always side-by-side) ── */
+  .wind-compare { display: grid; gap: 16px; }
+  .wind-compare.cols-1 { grid-template-columns: 1fr; }
+  .wind-compare.cols-2 { grid-template-columns: 1fr 1fr; }
+  .wind-compare.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .wind-card {
+    background: var(--bg-card-alt); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px; position: relative;
+  }
+  .wind-card-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(30,45,74,0.6);
+  }
+  .wind-icon {
+    width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+    border-radius: 5px; font-size: 13px;
+  }
+  .wind-icon.calm { background: rgba(34,197,94,0.12); color: var(--accent-green); }
+  .wind-icon.tailwind { background: rgba(239,68,68,0.12); color: var(--accent-red); }
+  .wind-icon.headwind { background: rgba(59,130,246,0.12); color: var(--accent-blue); }
+  .wind-card-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .wind-card-label.calm { color: var(--accent-green); }
+  .wind-card-label.tailwind { color: var(--accent-red); }
+  .wind-card-label.headwind { color: var(--accent-blue); }
+
+  /* ── Data Table ── */
+  .perf-table { width: 100%; border-collapse: separate; border-spacing: 0 2px; }
+  .perf-table thead th {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.2px;
+    padding: 6px 8px; text-align: center; border-bottom: 1px solid var(--border);
+  }
+  .perf-table thead th:first-child { text-align: left; }
+  .perf-table tbody tr { background: rgba(26,35,56,0.6); border-radius: 6px; transition: background 0.15s; }
+  .perf-table tbody tr:hover { background: rgba(37,99,235,0.08); }
+  .perf-table tbody td {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500;
+    padding: 8px 8px; text-align: center;
+  }
+  .perf-table tbody td:first-child { text-align: left; border-radius: 6px 0 0 6px; }
+  .perf-table tbody td:last-child { border-radius: 0 6px 6px 0; }
+
+  .conf-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; }
+  .conf-opt { background: rgba(6,182,212,0.15); color: var(--accent-cyan); border: 1px solid rgba(6,182,212,0.25); }
+  .conf-alt { background: rgba(167,139,250,0.12); color: var(--accent-purple); border: 1px solid rgba(167,139,250,0.2); }
+  .conf-std { background: rgba(136,153,180,0.1); color: var(--text-secondary); border: 1px solid rgba(136,153,180,0.15); }
+  .thrust-cell { font-weight: 600; font-size: 11px; }
+  .mtow-val { font-weight: 700; font-size: 14px; color: var(--accent-cyan); }
+  .opt-row .mtow-val { color: var(--accent-green); }
+  .lim-badge {
+    display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 700;
+    background: rgba(245,158,11,0.12); color: var(--accent-amber);
+    border: 1px solid rgba(245,158,11,0.2); letter-spacing: 0.5px;
+  }
+  .v-speed { color: var(--text-primary); font-weight: 600; }
+  .n1-val { color: var(--accent-amber); font-weight: 600; }
+  .rwy-req { font-size: 12px; }
+  .rwy-req .req-val { color: var(--text-primary); font-weight: 600; }
+  .rwy-req .avl-val { color: var(--text-dim); font-size: 10px; }
+  .rwy-bar-wrap { width: 100%; height: 4px; background: rgba(30,45,74,0.6); border-radius: 2px; margin-top: 4px; overflow: hidden; }
+  .rwy-bar { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+  .rwy-bar.ok { background: var(--accent-green); }
+  .rwy-bar.caution { background: var(--accent-amber); }
+  .rwy-bar.warning { background: var(--accent-red); }
+
+  /* ── No Wind Data ── */
+  .no-wind-data {
+    text-align: center; padding: 24px 16px; color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    background: rgba(30,45,74,0.15); border-radius: 6px;
+    border: 1px dashed var(--border);
+  }
+
+  /* ── Remarks ── */
+  .remarks-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+  .remarks-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    color: var(--accent-amber); letter-spacing: 1.5px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .remarks-list { list-style: none; }
+  .remarks-list li { font-size: 11px; color: var(--text-secondary); padding: 4px 0 4px 12px; position: relative; line-height: 1.5; }
+  .remarks-list li::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--text-dim); }
+  .remarks-list li strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── Footer ── */
+  .efb-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 12px; padding: 8px 4px; font-size: 9px; color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px;
+  }
+  .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); margin-right: 4px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(4px);} to{opacity:1;transform:translateY(0);} }
+
+  .no-data { text-align: center; padding: 60px 20px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+  .no-data .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+  .no-data .msg { font-size: 14px; margin-bottom: 8px; }
+  .no-data .sub { font-size: 11px; }
+
+  /* ── OAT Segment Control ── */
+  .oat-segment {
+    display: inline-flex; background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: 8px; padding: 3px;
+  }
+  .oat-seg {
+    padding: 6px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+    color: var(--text-dim); background: transparent; border: none; border-radius: 6px;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; position: relative;
+  }
+  .oat-seg:hover { color: var(--text-secondary); }
+  .oat-seg.active {
+    color: var(--accent-amber); background: rgba(245,158,11,0.12);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .oat-seg + .oat-seg::before {
+    content: ''; position: absolute; left: 0; top: 20%; height: 60%;
+    width: 1px; background: var(--border);
+  }
+  .oat-seg.active::before, .oat-seg.active + .oat-seg::before { background: transparent; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .wind-compare.cols-2, .wind-compare.cols-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .efb-container { padding: 8px; }
+    .perf-table tbody td { padding: 6px 5px; font-size: 11px; }
+    .perf-table thead th { font-size: 8px; padding: 4px 5px; }
+    .mtow-val { font-size: 12px; }
+    .rwy-tab { padding: 8px 14px; font-size: 11px; }
+    .int-tab { padding: 5px 12px; font-size: 10px; }
+    .info-strip { grid-template-columns: repeat(3, 1fr); }
+    .airport-selector { flex-wrap: wrap; }
+    .airport-select { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="efb-container">
+  <div class="airport-selector">
+    <span class="selector-label">Airport</span>
+    <select class="airport-select" id="airportSelect" onchange="selectAirport(this.value)"></select>
+    <span class="airport-count" id="airportCount"></span>
+  </div>
+  <div id="airportContent">
+    <div class="no-data"><div class="icon">✈</div><div class="msg">Select an airport</div><div class="sub">Choose from the dropdown above</div></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let airportList = [];
+let loadedData = {};
+let currentApt = null;
+let currentOatIdx = 0;
+let currentRwyIdx = 0;
+let currentEntryIdx = 0;
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+async function init() {
+  const select = document.getElementById('airportSelect');
+  try {
+    const res = await fetch('data/airports.json');
+    airportList = await res.json();
+  } catch (e) {
+    document.getElementById('airportContent').innerHTML =
+      '<div class="no-data"><div class="icon">⚠</div><div class="msg">Failed to load airport list</div><div class="sub">data/airports.json が見つかりません</div></div>';
+    return;
+  }
+
+  select.innerHTML = '<option value="">— Select Airport —</option>';
+  const regionOrder = ['北海道','東北','関東','東海・北陸','近畿','中国','四国','九州','沖縄'];
+  const grouped = {};
+  airportList.forEach(a => {
+    const reg = a.region || 'その他';
+    if (!grouped[reg]) grouped[reg] = [];
+    grouped[reg].push(a);
+  });
+  regionOrder.forEach(region => {
+    if (!grouped[region]) return;
+    const optgroup = document.createElement('optgroup');
+    optgroup.label = region;
+    grouped[region].sort((a, b) => a.icao.localeCompare(b.icao)).forEach(a => {
+      const opt = document.createElement('option');
+      opt.value = a.icao;
+      opt.textContent = `${a.icao} / ${a.iata} — ${a.name}`;
+      optgroup.appendChild(opt);
+    });
+    select.appendChild(optgroup);
+  });
+  document.getElementById('airportCount').textContent = `${airportList.length} APT`;
+
+  if (airportList.length === 1) {
+    select.value = airportList[0].icao;
+    selectAirport(airportList[0].icao);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  SELECT
+// ═══════════════════════════════════════════════════
+async function selectAirport(icao) {
+  const content = document.getElementById('airportContent');
+  if (!icao) {
+    currentApt = null;
+    content.innerHTML = '<div class="no-data"><div class="icon">✈</div><div class="msg">Select an airport</div><div class="sub">Choose from the dropdown above</div></div>';
+    return;
+  }
+
+  if (loadedData[icao]) {
+    currentApt = loadedData[icao];
+    currentOatIdx = 0;
+    currentRwyIdx = 0;
+    currentEntryIdx = 0;
+    render();
+    return;
+  }
+
+  content.innerHTML = '<div class="no-data"><div class="icon">⏳</div><div class="msg">Loading...</div><div class="sub">data/' + icao + '.json</div></div>';
+
+  try {
+    const res = await fetch(`data/${icao}.json`);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    loadedData[icao] = data;
+    currentApt = data;
+    currentOatIdx = 0;
+    currentRwyIdx = 0;
+    currentEntryIdx = 0;
+    render();
+  } catch (e) {
+    content.innerHTML = `<div class="no-data"><div class="icon">⚠</div><div class="msg">Failed to load ${icao}</div><div class="sub">data/${icao}.json が見つかりません</div></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════
+function render() {
+  const apt = currentApt;
+  const conds = apt.oatConditions;
+
+  // Build union of all RWY directions across all OAT conditions
+  const allRwyDirs = [];
+  conds.forEach(c => c.runways.forEach(r => {
+    if (!allRwyDirs.includes(r.direction)) allRwyDirs.push(r.direction);
+  }));
+  if (currentRwyIdx >= allRwyDirs.length) currentRwyIdx = 0;
+  const selectedRwyDir = allRwyDirs[currentRwyIdx];
+
+  // Build union of all entry labels for selected RWY across all OAT conditions
+  const allEntryLabels = [];
+  conds.forEach(c => {
+    const r = c.runways.find(r => r.direction === selectedRwyDir);
+    if (r) r.entries.forEach(e => {
+      if (!allEntryLabels.find(x => x.label === e.label)) allEntryLabels.push({ label: e.label, available: e.available });
+    });
+  });
+  if (currentEntryIdx >= allEntryLabels.length) currentEntryIdx = 0;
+  const selectedEntryLabel = allEntryLabels[currentEntryIdx];
+
+  // Resolve current OAT condition (for header info)
+  if (currentOatIdx >= conds.length) currentOatIdx = 0;
+  const cond = conds[currentOatIdx];
+
+  // Find actual data for current RWY + INT + OAT combination
+  const matchRwy = cond.runways.find(r => r.direction === selectedRwyDir);
+  const matchEntry = matchRwy ? matchRwy.entries.find(e => e.label === selectedEntryLabel.label) : null;
+  const hasData = matchEntry && matchEntry.windGroups && matchEntry.windGroups.length > 0;
+
+  const badgeClass = cond.badge.type === 'special' ? 'badge-special' : 'badge-normal';
+
+  let windHtml;
+  if (hasData) {
+    const windCount = matchEntry.windGroups.length;
+    const colsClass = windCount >= 3 ? 'cols-3' : windCount === 2 ? 'cols-2' : 'cols-1';
+    windHtml = `
+    <div class="wind-compare ${colsClass}">
+      ${matchEntry.windGroups.map(wg => `
+        <div class="wind-card">
+          <div class="wind-card-header">
+            <div class="wind-icon ${wg.type}">${wg.type === 'calm' ? '☌' : wg.type === 'headwind' ? '↙' : '↗'}</div>
+            <span class="wind-card-label ${wg.type}">${wg.wind}</span>
+          </div>
+          ${wg.rows && wg.rows.length > 0 ? renderTable(wg.rows, matchEntry.available) : `
+            <div class="no-wind-data" style="padding:30px 10px;">
+              <div style="font-size:20px; margin-bottom:8px; color:var(--accent-green);">✓</div>
+              <div style="font-size:12px; font-weight:700; color:var(--accent-green);">ANY THRUST AVAILABLE</div>
+            </div>`}
+        </div>
+      `).join('')}
+    </div>`;
+  } else {
+    windHtml = `
+    <div class="no-wind-data" style="padding:40px 20px;">
+      <div style="font-size:22px; margin-bottom:10px; color:var(--accent-green);">✓</div>
+      <div style="font-size:13px; font-weight:700; color:var(--accent-green); margin-bottom:6px;">ANY THRUST AVAILABLE</div>
+      <div style="font-size:10px; color:var(--text-dim);">${selectedRwyDir} · ${selectedEntryLabel.label} · ${cond.oat}</div>
+    </div>`;
+  }
+
+  let html = `
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="airline-logo">JAL</div>
+      <div class="header-title">
+        <h1>${apt.icao} / ${apt.iata}</h1>
+        <span>${apt.name} — Takeoff Performance</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-badge ${badgeClass}">${cond.badge.text}</span>
+      <div class="header-time">${cond.date}<br>${cond.flightNo} / ${cond.ship}</div>
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-cell"><span class="label">Aircraft</span><span class="value">${apt.aircraft}</span></div>
+    <div class="info-cell"><span class="label">Config</span><span class="value hl-cyan">${apt.config}</span></div>
+    <div class="info-cell"><span class="label">OAT</span><span class="value hl-amber">${cond.oat}</span></div>
+    <div class="info-cell"><span class="label">QNH</span><span class="value">${cond.qnh}</span></div>
+    <div class="info-cell"><span class="label">Condition</span><span class="value hl-green">${cond.condition}</span></div>
+    <div class="info-cell"><span class="label">Anti-Ice</span><span class="value">${cond.antiIce}</span></div>
+    <div class="info-cell"><span class="label">Units</span><span class="value">${cond.units}</span></div>
+  </div>
+
+  <div class="max-struct">
+    <span class="ms-label">MAX STRUCTURAL T/O WEIGHT</span>
+    <span class="ms-value">${apt.maxStructTOW} LBS</span>
+  </div>
+
+  <!-- RWY Direction Tabs -->
+  <div class="rwy-tabs">
+    ${allRwyDirs.map((dir, i) => `
+      <div class="rwy-tab ${i === currentRwyIdx ? 'active' : ''}" onclick="switchRwy(${i})">${dir}</div>
+    `).join('')}
+  </div>
+
+  <!-- Wind Compare -->
+  <div class="perf-panel" style="animation: fadeIn 0.2s ease;">
+
+    <!-- Panel Toolbar: INT + OAT -->
+    <div class="panel-toolbar">
+      ${allEntryLabels.length > 1 ? `
+      <div class="toolbar-group">
+        <span class="toolbar-label">INT</span>
+        <div class="toolbar-pills">
+          ${allEntryLabels.map((e, i) => `
+            <div class="toolbar-pill ${i === currentEntryIdx ? 'active' : ''}" onclick="switchEntry(${i})">
+              ${e.label}<span class="avl-len">${e.available.toLocaleString()}'</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>` : `
+      <div class="toolbar-group">
+        <span class="toolbar-label">INT</span>
+        <div class="toolbar-pills">
+          <div class="toolbar-pill active">${allEntryLabels[0].label}<span class="avl-len">${allEntryLabels[0].available.toLocaleString()}'</span></div>
+        </div>
+      </div>`}
+
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <span class="toolbar-label">OAT</span>
+        <div class="oat-segment">
+          ${conds.map((c, i) => `
+            <div class="oat-seg ${i === currentOatIdx ? 'active' : ''}" onclick="switchOat(${i})">${c.oat}</div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+    ${windHtml}
+  </div>
+
+  <div class="remarks-panel">
+    <div class="remarks-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      REMARKS
+    </div>
+    <ul class="remarks-list">
+      ${cond.remarks.map(r => `<li>${r.label ? `<strong>${r.label}</strong> ` : ''}${r.text}</li>`).join('')}
+    </ul>
+  </div>
+
+  <div class="efb-footer">
+    <span><span class="status-dot"></span> PERF DATA VALID</span>
+    <span>10-9W · ${apt.aircraft} · ${cond.date.replace(/ /g,'').substring(0,7).toUpperCase()}</span>
+  </div>`;
+
+  document.getElementById('airportContent').innerHTML = html;
+}
+
+function renderTable(rows, available) {
+  return `
+  <table class="perf-table">
+    <thead><tr>
+      <th>CONF</th><th>THRUST</th><th>MTOW</th><th>LIM</th>
+      <th>V1</th><th>VR</th><th>V2</th><th>N1 %</th><th>RQD / AVL</th>
+    </tr></thead>
+    <tbody>
+      ${rows.map(r => {
+        const cc = r.conf === 'OPT' ? 'conf-opt' : r.conf === 'ALT' ? 'conf-alt' : 'conf-std';
+        const rc = r.conf === 'OPT' ? 'opt-row' : '';
+        const pct = r.rqd / available * 100;
+        const bc = pct > 95 ? 'warning' : pct > 90 ? 'caution' : 'ok';
+        return `<tr class="${rc}">
+          <td><span class="conf-badge ${cc}">${r.conf}</span></td>
+          <td class="thrust-cell">${r.thrust}</td>
+          <td><span class="mtow-val">${r.mtow}</span></td>
+          <td><span class="lim-badge">${r.lim}</span></td>
+          <td class="v-speed">${r.v1}</td>
+          <td class="v-speed">${r.vr}</td>
+          <td class="v-speed">${r.v2}</td>
+          <td class="n1-val">${r.n1}</td>
+          <td class="rwy-req">
+            <span class="req-val">${r.rqd.toLocaleString()}</span> <span class="avl-val">/ ${available.toLocaleString()}</span>
+            <div class="rwy-bar-wrap"><div class="rwy-bar ${bc}" style="width:${pct.toFixed(1)}%"></div></div>
+          </td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>`;
+}
+
+// ═══════════════════════════════════════════════════
+//  INTERACTIONS
+// ═══════════════════════════════════════════════════
+function switchOat(idx) {
+  currentOatIdx = idx;
+  render();
+}
+
+function switchRwy(idx) {
+  currentRwyIdx = idx;
+  currentEntryIdx = 0;
+  render();
+}
+
+function switchEntry(idx) {
+  currentEntryIdx = idx;
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
