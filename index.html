@@ -3,8 +3,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Takeoff Performance System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>T/O PERF — B737-800</title>
+
+<!-- PWA & iPad -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0e17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="T/O PERF">
+
+<!-- Icons -->
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -24,11 +37,13 @@
     --accent-red: #ef4444;
     --accent-purple: #a78bfa;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'IBM Plex Sans', sans-serif;
     background: var(--bg-primary); color: var(--text-primary);
-    min-height: 100vh; overflow-x: hidden;
+    min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+    -webkit-user-select: none; user-select: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   .efb-container { max-width: 1200px; margin: 0 auto; padding: 16px; }
 
@@ -255,6 +270,75 @@
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
   @keyframes fadeIn { from{opacity:0;transform:translateY(4px);} to{opacity:1;transform:translateY(0);} }
 
+  /* ── Splash Screen ── */
+  .splash-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg-primary);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  .splash-overlay.hide {
+    opacity: 0; visibility: hidden;
+  }
+  .splash-logo-wrap {
+    position: relative; margin-bottom: 40px;
+  }
+  .splash-logo {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px; color: white;
+    box-shadow: 0 0 60px rgba(220,38,38,0.25), 0 0 120px rgba(220,38,38,0.08);
+    animation: splashLogoIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0; transform: scale(0.5);
+  }
+  @keyframes splashLogoIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+  .splash-ring {
+    position: absolute; inset: -8px; border-radius: 22px;
+    border: 2px solid transparent;
+    border-top-color: var(--accent-cyan);
+    animation: splashRing 1.2s linear infinite;
+  }
+  @keyframes splashRing {
+    to { transform: rotate(360deg); }
+  }
+  .splash-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700;
+    color: var(--text-primary); letter-spacing: 3px; margin-bottom: 6px;
+    opacity: 0; animation: splashTextIn 0.5s 0.3s ease forwards;
+  }
+  .splash-sub {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--text-dim); letter-spacing: 2px;
+    opacity: 0; animation: splashTextIn 0.5s 0.5s ease forwards;
+  }
+  @keyframes splashTextIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .splash-progress-wrap {
+    margin-top: 36px; width: 200px; height: 3px;
+    background: rgba(30,45,74,0.5); border-radius: 2px; overflow: hidden;
+    opacity: 0; animation: splashTextIn 0.5s 0.6s ease forwards;
+  }
+  .splash-progress {
+    height: 100%; width: 0%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    transition: width 0.3s ease;
+  }
+  .splash-status {
+    margin-top: 12px; font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; color: var(--text-dim); letter-spacing: 1px;
+    opacity: 0; animation: splashTextIn 0.5s 0.7s ease forwards;
+    min-height: 14px;
+  }
+
+  /* Main content hidden until splash done */
+  .efb-container { opacity: 0; transition: opacity 0.5s ease; }
+  .efb-container.loaded { opacity: 1; }
+
   .no-data { text-align: center; padding: 60px 20px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
   .no-data .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
   .no-data .msg { font-size: 14px; margin-bottom: 8px; }
@@ -299,6 +383,19 @@
 </style>
 </head>
 <body>
+
+<!-- Splash Screen -->
+<div class="splash-overlay" id="splash">
+  <div class="splash-logo-wrap">
+    <div class="splash-logo">JAL</div>
+    <div class="splash-ring"></div>
+  </div>
+  <div class="splash-title">TAKEOFF PERF</div>
+  <div class="splash-sub">B737-800 DOMESTIC</div>
+  <div class="splash-progress-wrap"><div class="splash-progress" id="splashProgress"></div></div>
+  <div class="splash-status" id="splashStatus"></div>
+</div>
+
 <div class="efb-container">
   <div class="airport-selector">
     <span class="selector-label">Airport</span>
@@ -325,15 +422,38 @@ let currentEntryIdx = 0;
 //  INIT
 // ═══════════════════════════════════════════════════
 async function init() {
+  const splash = document.getElementById('splash');
+  const bar = document.getElementById('splashProgress');
+  const status = document.getElementById('splashStatus');
+  const container = document.querySelector('.efb-container');
   const select = document.getElementById('airportSelect');
+
+  // Splash step helper
+  const splashStep = (pct, msg) => new Promise(r => {
+    bar.style.width = pct + '%';
+    status.textContent = msg;
+    setTimeout(r, 350);
+  });
+
+  await splashStep(10, 'INITIALIZING SYSTEM...');
+
   try {
+    await splashStep(25, 'LOADING AIRPORT DATABASE...');
     const res = await fetch('data/airports.json');
     airportList = await res.json();
+    await splashStep(50, `${airportList.length} AIRPORTS LOADED`);
   } catch (e) {
+    status.textContent = 'ERROR: DATABASE NOT FOUND';
+    bar.style.background = 'var(--accent-red)';
+    await new Promise(r => setTimeout(r, 1500));
+    splash.classList.add('hide');
+    container.classList.add('loaded');
     document.getElementById('airportContent').innerHTML =
       '<div class="no-data"><div class="icon">⚠</div><div class="msg">Failed to load airport list</div><div class="sub">data/airports.json が見つかりません</div></div>';
     return;
   }
+
+  await splashStep(70, 'BUILDING SELECTORS...');
 
   select.innerHTML = '<option value="">— Select Airport —</option>';
   const regionOrder = ['北海道','東北','関東','東海・北陸','近畿','中国','四国','九州','沖縄'];
@@ -356,6 +476,14 @@ async function init() {
     select.appendChild(optgroup);
   });
   document.getElementById('airportCount').textContent = `${airportList.length} APT`;
+
+  await splashStep(90, 'VERIFYING PERF DATA...');
+  await splashStep(100, 'SYSTEM READY');
+  await new Promise(r => setTimeout(r, 400));
+
+  // Dismiss splash
+  splash.classList.add('hide');
+  container.classList.add('loaded');
 
   if (airportList.length === 1) {
     select.value = airportList[0].icao;
